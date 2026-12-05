@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+  <title>ENIGMA</title>
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,800;1,900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- =========================================================
+       NETFLIX FLOATING GLASS HEADER
+       ========================================================= -->
+  <header class="netflix-navbar" id="mainNavbar">
+    <div class="netflix-nav-container">
+      
+      <!-- Brand Logo in Netflix Red with Official Emblem -->
+      <div class="netflix-brand" onclick="navigateTo('all')">
+        <img src="logo.png" alt="ENIGMA" class="netflix-brand-icon">
+        <span class="netflix-logo-text">ENIGMA</span>
+      </div>
+
+      <!-- Netflix Main Navigation Tabs -->
+      <nav class="netflix-nav-links">
+        <button class="nav-link-btn active" data-tab="all" onclick="navigateTo('all')">Beranda</button>
+        <button class="nav-link-btn" data-tab="anime" onclick="navigateTo('anime')">Anime</button>
+        <button class="nav-link-btn" data-tab="movies" onclick="navigateTo('movies')">Film Bioskop</button>
+        <button class="nav-link-btn" data-tab="drakor" onclick="navigateTo('drakor')">Drama Korea</button>
+        <button class="nav-link-btn" data-tab="series" onclick="navigateTo('series')">Series Barat</button>
+        <button class="nav-link-btn" data-tab="favorites" onclick="navigateTo('favorites')">Daftar Saya</button>
+        <button class="nav-link-btn" data-tab="history" onclick="navigateTo('history')">Riwayat</button>
+      </nav>
+
+      <!-- Right Action Items: Expandable Search & Shortcuts -->
+      <div class="netflix-nav-right">
+        <div class="netflix-search-box" id="searchBoxContainer">
+          <button class="search-toggle-btn" onclick="focusSearch()" aria-label="Cari">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="18" height="18">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </button>
+          <input type="text" id="searchInput" placeholder="Judul, anime, atau film..." autocomplete="off">
+          <span class="search-kbd-hint">/</span>
+          <button id="clearSearchBtn" class="clear-search-btn" onclick="clearSearch()" aria-label="Hapus">&times;</button>
+        </div>
+
+        <!-- Quick Settings & Cache Button -->
+        <button class="btn-nav-settings" id="btnNavSettings" onclick="navigateTo('settings')" title="Pengaturan & Cache" aria-label="Pengaturan">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="18" height="18">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+
+        <!-- Live Search Dropdown -->
+        <div class="netflix-search-dropdown" id="searchDropdown" style="display: none;"></div>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- =========================================================
+       MAIN CONTENT CONTAINER
+       ========================================================= -->
+  <main class="netflix-main" id="mainContainer">
+
+    <!-- =========================================================
+         VIEW 1: SEARCH RESULTS VIEW
+         ========================================================= -->
+    <section id="searchResultsSection" class="netflix-page-section" style="display: none;">
+      <div class="netflix-section-header">
+        <h2 id="searchQueryTitle" class="netflix-section-title">Hasil Pencarian</h2>
+        <span id="searchResultCount" class="netflix-badge-pill" style="display: none;"></span>
+      </div>
+      <div id="searchResultsGrid" class="netflix-media-grid"></div>
+    </section>
+
+    <!-- =========================================================
+         VIEW 2: CATEGORY CATALOG VIEW (Anime / Movies / Drakor / Series / My List)
+         ========================================================= -->
+    <section id="categoryPageView" class="netflix-page-section" style="display: none;">
+      <!-- Live Anime Airing Schedule (Simulcast Calendar: Crunchyroll / AniSchedule) -->
+      <section id="animeScheduleSection" class="anime-schedule-container" style="display: none; margin-bottom: 34px;">
+        <div class="anime-schedule-header">
+          <div class="anime-schedule-title-box">
+            <div class="anime-schedule-badge-row">
+              <span class="anime-schedule-badge">
+                <span class="live-dot-pulse"></span>
+                LIVE SIMULCAST
+              </span>
+              <span class="anime-schedule-source-tag" id="schedSourceTag">Crunchyroll &bull; AniSchedule &bull; LiveChart</span>
+            </div>
+            <h2 class="anime-schedule-title" id="schedSectionTitle">Jadwal Tayang Anime (Live Airing Calendar)</h2>
+            <p class="anime-schedule-subtitle" id="schedSectionSubtitle">Episode baru anime yang tayang hari ini & mingguan sesuai waktu rilis resmi (WIB)</p>
+          </div>
+          <div class="anime-schedule-meta">
+            <span id="animeScheduleClock" class="anime-schedule-clock">--:-- WIB</span>
+            <button class="btn-refresh-schedule" onclick="refreshAnimeSchedule()" title="Segarkan Jadwal">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Day Selector Tabs (Kemarin, Hari Ini, Besok, etc.) -->
+        <div class="anime-schedule-days-bar" id="animeScheduleDaysBar">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- Filter Sub-bar (Semua / Sudah Tayang / Akan Tayang) -->
+        <div class="anime-schedule-filter-bar">
+          <div class="anime-schedule-filter-chips">
+            <button class="sched-filter-chip active" data-filter="all" onclick="filterScheduleView('all')">Semua (<span id="schedCountAll">0</span>)</button>
+            <button class="sched-filter-chip" data-filter="aired" onclick="filterScheduleView('aired')">Sudah Tayang (<span id="schedCountAired">0</span>)</button>
+            <button class="sched-filter-chip" data-filter="upcoming" onclick="filterScheduleView('upcoming')">Segera Tayang (<span id="schedCountUpcoming">0</span>)</button>
+          </div>
+          <div class="anime-schedule-day-label" id="schedActiveDayHeading">Hari Ini</div>
+        </div>
+
+        <!-- Airing Track / Carousel -->
+        <div class="netflix-carousel-wrapper">
+          <button class="carousel-arrow carousel-arrow-left" onclick="scrollRow('animeScheduleTrack', -1)" aria-label="Scroll Kiri">&#10094;</button>
+          <div id="animeScheduleTrack" class="netflix-row-track">
+            <!-- Loading or Anime Schedule Cards -->
+          </div>
+          <button class="carousel-arrow carousel-arrow-right" onclick="scrollRow('animeScheduleTrack', 1)" aria-label="Scroll Kanan">&#10095;</button>
+        </div>
+      </section>
+
+      <!-- Row 1: Rilis Baru & Sedang Tayang (Matching Homepage Showcase) -->
+      <section id="categoryRowNewSection" class="netflix-row" style="display: none; margin-bottom: 28px;">
+        <div class="netflix-row-header">
+          <h2 id="categoryRowNewTitle" class="netflix-row-title">Rilis Baru & Sedang Tayang</h2>
+        </div>
+        <div class="netflix-carousel-wrapper">
+          <button class="carousel-arrow carousel-arrow-left" onclick="scrollRow('categoryRowNewGrid', -1)" aria-label="Scroll Kiri">&#10094;</button>
+          <div id="categoryRowNewGrid" class="netflix-row-track"></div>
+          <button class="carousel-arrow carousel-arrow-right" onclick="scrollRow('categoryRowNewGrid', 1)" aria-label="Scroll Kanan">&#10095;</button>
+        </div>
+      </section>
+
+      <!-- Row 2: Pilihan Terpopuler (Matching Homepage Showcase) -->
+      <section id="categoryRowPopSection" class="netflix-row" style="display: none; margin-bottom: 28px;">
+        <div class="netflix-row-header">
+          <h2 id="categoryRowPopTitle" class="netflix-row-title">Pilihan Terpopuler</h2>
+        </div>
+        <div class="netflix-carousel-wrapper">
+          <button class="carousel-arrow carousel-arrow-left" onclick="scrollRow('categoryRowPopGrid', -1)" aria-label="Scroll Kiri">&#10094;</button>
+          <div id="categoryRowPopGrid" class="netflix-row-track"></div>
+          <button class="carousel-arrow carousel-arrow-right" onclick="scrollRow('categoryRowPopGrid', 1)" aria-label="Scroll Kanan">&#10095;</button>
+        </div>
+      </section>
+
+      <!-- Section 3: Semua Koleksi & Filter -->
+      <div class="netflix-section-header" style="margin-top: 32px;">
+        <div class="netflix-header-left">
+          <h2 id="categoryPageTitle" class="netflix-section-title">Kategori</h2>
+          <span id="categoryPageCount" class="netflix-badge-pill"></span>
+        </div>
+        
+        <!-- Category Filter & Sort Options -->
+        <div class="netflix-filters-toolbar" id="categoryFiltersToolbar">
+          <div class="netflix-filter-item">
+            <label for="genreSelect">Genre:</label>
+            <select id="genreSelect" onchange="onGenreSelect(this.value)">
+              <option value="">Semua Genre</option>
+            </select>
+          </div>
+
+          <div class="netflix-filter-item">
+            <label for="sortSelect">Urutan:</label>
+            <select id="sortSelect" onchange="onSortSelect(this.value)">
+              <option value="popular">Paling Populer</option>
+              <option value="latest">Rilis Baru</option>
+              <option value="top_rated">Rating Tertinggi</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div id="categoryGrid" class="netflix-media-grid"></div>
+      
+      <div class="netflix-loadmore-container" id="categoryLoadMore">
+        <button class="btn-netflix-loadmore" id="btnCategoryLoadMore" onclick="loadMoreCategory()">Muat Lebih Banyak</button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VIEW 3: SETTINGS FULL PAGE VIEW (Apple TV / Netflix Design)
+         ========================================================= -->
+        <section id="settingsPageView" class="netflix-page-section" style="display: none;">
+      <div class="settings-page-header">
+        <div class="settings-page-header-info">
+          <h2 class="settings-page-title">Pengaturan & Preferensi</h2>
+          <p class="settings-page-desc">Atur kualitas video 1080p, mesin anti-freeze, pemrosesan audio sinema, sinkronisasi subtitle, dan kenyamanan menonton.</p>
+        </div>
+        <div class="settings-page-badge">
+          <span class="settings-status-indicator"></span>
+          <span>Sistem Siap &middot; v1.0.13</span>
+        </div>
+      </div>
+
+      <div class="settings-sections-grid">
+        <!-- 1. Video, Anti-Freeze & Tampilan -->
+        <div class="settings-section-card">
+          <div class="settings-card-header">
+            <div class="settings-card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+              </svg>
+            </div>
+            <div>
+              <h3 class="settings-card-title">Video, Anti-Freeze &amp; Visual</h3>
+              <p class="settings-card-sub">Kunci resolusi awal sebelum memutar dan atur ketahanan buffer saat jaringan naik-turun.</p>
+            </div>
+          </div>
+          <div class="settings-card-content">
+            <div class="settings-field-row">
+              <div class="settings-field-label">
+                <span class="field-title">Resolusi Default Streaming</span>
+                <span class="field-desc">Jika tersedia, pilih resolusi 1080p tertinggi sebelum segmen pertama diputar.</span>
+              </div>
+              <select id="settingQualityPref" class="settings-select" onchange="savePlayerSetting('qualityPref', this.value)">
+                <option value="1080p" selected>1080p Full HD (Prioritas Utama)</option>
+                <option value="max">Tertinggi Tersedia (Max / 4K / 1080p)</option>
+                <option value="720p">720p HD (Hemat Kuota)</option>
+                <option value="auto">Auto Adaptif (Ikuti Kecepatan Internet)</option>
+              </select>
+            </div>
+            <div class="settings-field-row">
+              <div class="settings-field-label">
+                <span class="field-title">Mode Buffer &amp; Anti-Freeze</span>
+                <span class="field-desc">Perbesar cadangan segmen dan batas timeout untuk mencegah tayangan tiba-tiba macet.</span>
+              </div>
+              <select id="settingBufferMode" class="settings-select" onchange="savePlayerSetting('bufferMode', this.value)">
+                <option value="stable" selected>Stabil (Buffer 28s — Rekomendasi)</option>
+                <option value="normal">Seimbang (Buffer 20s)</option>
+                <option value="lite">Cepat Mulai (Buffer 12s)</option>
+              </select>
+            </div>
+            <div class="settings-field-row">
+              <div class="settings-field-label">
+                <span class="field-title">Profil Gambar &amp; Kecerahan Video</span>
+                <span class="field-desc">Sesuaikan kontras, saturasi warna, atau tingkat kecerahan secara langsung pada video.</span>
+              </div>
+              <select id="settingPictureMode" class="settings-select" onchange="savePlayerSetting('pictureMode', this.value)">
+                <option value="cinema" selected>Standar Sinema (Asli)</option>
+                <option value="vivid">Tajam &amp; Cerah (Vivid +10%)</option>
+                <option value="bright">Terangkan Adegan Gelap (+18%)</option>
+                <option value="night">Mode Malam Lembut (Hangat)</option>
+              </select>
+            </div>
+            <div class="settings-field-row is-toggle">
+              <div class="settings-field-label">
+                <span class="field-title">Tampilkan Info Resolusi Asli (HUD)</span>
+                <span class="field-desc">Tampilkan piksel video terdecode (mis. 1920&times;1080) dan profil audio langsung di sudut pemutar.</span>
+              </div>
+              <label class="enigma-switch">
+                <input type="checkbox" id="settingStatsHud" onchange="savePlayerSetting('statsHud', this.checked ? '1' : '0')" />
+                <span class="enigma-switch-slider"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Kualitas Audio & DSP -->
+        <div class="settings-section-card">
+          <div class="settings-card-header">
+            <div class="settings-card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              </svg>
+            </div>
+            <div>
+              <h3 class="settings-card-title">Kualitas Audio &amp; DSP Engine</h3>
+              <p class="settings-card-sub">Ekualiser &amp; normalizer Web Audio API agar dialog lebih jelas dan bass seimbang.</p>
+            </div>
+          </div>
+          <div class="settings-card-content">
+            <div class="settings-field-row">
+              <div class="settings-field-label">
+                <span class="field-title">Profil Ekualiser Audio</span>
+                <span class="field-desc">Sempurnakan karakter suara bawaan stream web yang datar atau mendem.</span>
+              </div>
+              <select id="settingAudioProfile" class="settings-select" onchange="savePlayerSetting('audioProfile', this.value)">
+                <option value="cinema" selected>Cinema Clarity (Jernih &amp; Seimbang — Rekomendasi)</option>
+                <option value="vocal">Vocal DSP (Fokus Suara Dialog)</option>
+                <option value="bass">Bass &amp; Dinamis (Efek Aksi Lebih Terasa)</option>
+                <option value="night">Mode Malam (Suara Rata, Tidak Kaget)</option>
+                <option value="flat">Original / Flat (Tanpa Ekualiser)</option>
+              </select>
+            </div>
+            <div class="settings-field-row">
+              <div class="settings-field-label">
+                <span class="field-title">Penguat Volume Master</span>
+                <span class="field-desc">Tingkatkan output suara jika video sumber terasa pelan di speaker atau laptop.</span>
+              </div>
+              <select id="settingAudioBoost" class="settings-select" onchange="savePlayerSetting('audioBoost', this.value)">
+                <option value="1.0" selected>Normal (100%)</option>
+                <option value="1.2">Gain +20% (1.2x)</option>
+                <option value="1.4">Gain +40% (1.4x)</option>
+              </select>
+            </div>
+            <div class="settings-field-row is-toggle">
+              <div class="settings-field-label">
+                <span class="field-title">Normalisasi Volume Otomatis (Compressor)</span>
+                <span class="field-desc">Angkat suara dialog pelan dan jaga ledakan keras agar tetap nyaman didengar.</span>
+              </div>
+              <label class="enigma-switch">
+                <input type="checkbox" id="settingAudioNorm" checked onchange="savePlayerSetting('audioNorm', this.checked ? '1' : '0')" />
+                <span class="enigma-switch-slider"></span>
+              </label>
+            </div>
+            <div class="settings-note-banner">
+              <span class="settings-status-indicator"></span>
+              <span>Web Audio DSP 5-Band + Loudness Compressor aktif real-time &amp; dapat diganti langsung dari menu Audio di pemutar.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Subtitle & Sinkronisasi -->
+        <div class="settings-section-card">
+          <div class="settings-card-header">
+            <div class="settings-card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                <path d="M7 15h4M15 15h2M7 11h2M13 11h4"></path>
+              </svg>
+            </div>
+            <div>
+              <h3 class="settings-card-title">Subtitle &amp; Sinkronisasi</h3>
+              <p class="settings-card-sub">Atur sumber prioritas terbaik agar timing akurat serta kenyamanan ukuran &amp; posisi teks.</p>
+            </div>
+          </div>
+          <div class="settings-card-content">
+            <div class="settings-field-row">
+              <div class="settings-field-label">
+                <span class="field-title">Prioritas Auto-Subtitle</span>
+                <span class="field-desc">Pada Anime, menerjemahkan sub bawaan server sering jauh lebih sinkron daripada file eksternal.</span>
+              </div>
+              <select id="settingSubPriority" class="settings-select" onchange="savePlayerSetting('subPriority', this.value)">
+                <option value="smart" selected>Otomatis (Indo Native &rarr; Sync Server &rarr; OpenSubtitles)</option>
+                <option value="provider">Utamakan Subtitle Bawaan Sumber (Paling Sinkron)</option>
+                <option value="opensub">Prioritas OpenSubtitles Indonesia</option>
+                <option value="off">Jangan Muat Otomatis (Nonaktif)</option>
+              </select>
+            </div>
+            <div class="settings-field-row">
+              <div class="settings-field-label">
+                <span class="field-title">Ukuran Teks Subtitle Default</span>
+                <span class="field-desc">Ukuran huruf tampilan dialog di layar pemutar.</span>
+              </div>
+              <select id="settingSubSize" class="settings-select" onchange="savePlayerSetting('subSize', this.value)">
+                <option value="sm">Kecil (S)</option>
+                <option value="md" selected>Sedang (M — Standar)</option>
+                <option value="lg">Besar (L)</option>
+                <option value="xl">Ekstra Besar (XL)</option>
+              </select>
+            </div>
+            <div class="settings-field-row">
+              <div class="settings-field-label">
+                <span class="field-title">Gaya Latar Belakang Subtitle</span>
+                <span class="field-desc">Pilih tampilan tanpa kotak (outline bayangan) atau dengan kotak gelap agar mudah dibaca.</span>
+              </div>
+              <select id="settingSubStyle" class="settings-select" onchange="savePlayerSetting('subStyle', this.value)">
+                <option value="box" selected>Kotak Gelap Transparan (Default)</option>
+                <option value="shadow">Bayangan Bersih Tanpa Kotak</option>
+                <option value="solid">Kotak Hitam Kontras Tinggi</option>
+              </select>
+            </div>
+            <div class="settings-field-row">
+              <div class="settings-field-label">
+                <span class="field-title">Posisi Ketinggian Subtitle</span>
+                <span class="field-desc">Atur posisi vertikal agar tidak menutupi teks bawah tayangan.</span>
+              </div>
+              <select id="settingSubPosition" class="settings-select" onchange="savePlayerSetting('subPosition', this.value)">
+                <option value="low" selected>Bawah Standar</option>
+                <option value="mid">Sedikit Naik</option>
+                <option value="high">Tinggi / Aman dari HUD</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Kenyamanan Menonton & Pintasan -->
+        <div class="settings-section-card">
+          <div class="settings-card-header">
+            <div class="settings-card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+              </svg>
+            </div>
+            <div>
+              <h3 class="settings-card-title">Kenyamanan Menonton &amp; Kontrol</h3>
+              <p class="settings-card-sub">Otomatisasi pemutaran episode, resume posisi terakhir, dan pintasan keyboard cepat.</p>
+            </div>
+          </div>
+          <div class="settings-card-content">
+            <div class="settings-field-row">
+              <div class="settings-field-label">
+                <span class="field-title">Auto-Hide Bilah Navigasi Pemutar</span>
+                <span class="field-desc">Durasi sebelum bilah kontrol menyembunyikan diri untuk mode sinema murni.</span>
+              </div>
+              <select id="settingAutoHidePref" class="settings-select" onchange="savePlayerSetting('autoHideDuration', this.value)">
+                <option value="2000">2.0 Detik (Cepat Bersih)</option>
+                <option value="3500" selected>3.5 Detik (Default Sinema)</option>
+                <option value="6000">6.0 Detik (Santai)</option>
+                <option value="always">Selalu Tampil saat Kursor Bergerak</option>
+              </select>
+            </div>
+            <div class="settings-field-row is-toggle">
+              <div class="settings-field-label">
+                <span class="field-title">Otomatis Lewati Intro (Anime)</span>
+                <span class="field-desc">Langsung lompati segmen pembuka anime saat data timestamp intro tersedia.</span>
+              </div>
+              <label class="enigma-switch">
+                <input type="checkbox" id="settingAutoSkipIntro" onchange="savePlayerSetting('autoSkipIntro', this.checked ? '1' : '0')" />
+                <span class="enigma-switch-slider"></span>
+              </label>
+            </div>
+            <div class="settings-field-row is-toggle">
+              <div class="settings-field-label">
+                <span class="field-title">Putar Episode Berikutnya Otomatis</span>
+                <span class="field-desc">Tampilkan hitung mundur episode berikutnya di akhir tayangan series atau anime.</span>
+              </div>
+              <label class="enigma-switch">
+                <input type="checkbox" id="settingAutoNextEp" checked onchange="savePlayerSetting('autoNextEp', this.checked ? '1' : '0')" />
+                <span class="enigma-switch-slider"></span>
+              </label>
+            </div>
+            <div class="settings-field-row is-toggle">
+              <div class="settings-field-label">
+                <span class="field-title">Lanjutkan Posisi Menonton (Auto-Resume)</span>
+                <span class="field-desc">Ingat detik terakhir yang ditonton secara otomatis per judul dan episode.</span>
+              </div>
+              <label class="enigma-switch">
+                <input type="checkbox" id="settingAutoResume" checked onchange="savePlayerSetting('autoResume', this.checked ? '1' : '0')" />
+                <span class="enigma-switch-slider"></span>
+              </label>
+            </div>
+            <div class="settings-field-row is-toggle">
+              <div class="settings-field-label">
+                <span class="field-title">Pintasan Keyboard Pemutar</span>
+                <span class="field-desc">Aktifkan kontrol cepat keyboard saat menonton dalam mode pemutar penuh.</span>
+              </div>
+              <label class="enigma-switch">
+                <input type="checkbox" id="settingShortcuts" checked onchange="savePlayerSetting('shortcuts', this.checked ? '1' : '0')" />
+                <span class="enigma-switch-slider"></span>
+              </label>
+            </div>
+            <div class="settings-shortcuts-grid">
+              <div class="shortcut-chip"><span>Play / Pause</span><kbd>Spasi / K</kbd></div>
+              <div class="shortcut-chip"><span>Maju / Mundur 10s</span><kbd>&larr; / &rarr;</kbd></div>
+              <div class="shortcut-chip"><span>Sync Sub &minus;0.2s / +0.2s</span><kbd>G / H</kbd></div>
+              <div class="shortcut-chip"><span>Layar Penuh</span><kbd>F</kbd></div>
+              <div class="shortcut-chip"><span>Toggle Subtitle</span><kbd>C</kbd></div>
+              <div class="shortcut-chip"><span>Bisukan Audio</span><kbd>M</kbd></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. Penyimpanan & Manajemen Cache -->
+        <div class="settings-section-card">
+          <div class="settings-card-header">
+            <div class="settings-card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                <line x1="12" y1="22.08" x2="12" y2="12"></line>
+              </svg>
+            </div>
+            <div>
+              <h3 class="settings-card-title">Penyimpanan, Cache &amp; Sync</h3>
+              <p class="settings-card-sub">Kelola memori cache streaming, riwayat menonton, dan offset sinkronisasi subtitle tersimpan.</p>
+            </div>
+          </div>
+          <div class="settings-card-content">
+            <div class="settings-cache-stats">
+              <div class="cache-stat-item">
+                <span class="cache-stat-label">Offset Subtitle Tersimpan</span>
+                <span class="cache-stat-val" id="statSubSyncCount">0 Judul</span>
+              </div>
+              <div class="cache-stat-item">
+                <span class="cache-stat-label">Riwayat &amp; Favorit</span>
+                <span class="cache-stat-val" id="statHistoryCount">0 Item</span>
+              </div>
+            </div>
+            <div class="settings-actions-cluster">
+              <button class="btn-settings-action primary" onclick="clearEnigmaCache('all')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                <span>Bersihkan Seluruh Cache &amp; Refresh Aplikasi</span>
+              </button>
+              <button class="btn-settings-action outline" onclick="clearEnigmaHistoryOnly()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 14 14"></polyline></svg>
+                <span>Kosongkan Riwayat Tontonan</span>
+              </button>
+              <button class="btn-settings-action outline" onclick="clearSavedSubSyncOffsets()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="M7 15h4M15 15h2"></path></svg>
+                <span>Reset Offset Sync Subtitle Tersimpan</span>
+              </button>
+              <button class="btn-settings-action outline" onclick="resetAllSettingsToDefault()" style="color: #ff6b6b; border-color: rgba(255, 107, 107, 0.3);">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+                <span>Reset Seluruh Pengaturan ke Standar</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. Sistem & Pembaruan (Patcher Update) -->
+        <div class="settings-section-card">
+          <div class="settings-card-header">
+            <div class="settings-card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+              </svg>
+            </div>
+            <div>
+              <h3 class="settings-card-title">Sistem &amp; Pembaruan Aplikasi</h3>
+              <p class="settings-card-sub">Informasi versi rilis aktif serta mesin patcher dengan cadangan 5 versi terakhir.</p>
+            </div>
+          </div>
+          <div class="settings-card-content">
+            <div class="settings-field-row">
+              <div class="settings-field-label">
+                <span class="field-title">ENIGMA Cinema Desktop</span>
+                <span class="field-desc" id="appVersionDesc">Versi 1.0.1 — Build Desktop</span>
+              </div>
+              <span class="settings-badge-pill">v1.0.3</span>
+            </div>
+            <div class="settings-field-row">
+              <div class="settings-field-label">
+                <span class="field-title">Mesin Patching Mandiri</span>
+                <span class="field-desc">Cadangan patcher sebelumnya disimpan otomatis maksimal 5 versi di folder installers/patcher-backups.</span>
+              </div>
+              <button class="btn-settings-action patch" onclick="triggerPatcherExe()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="16" height="16"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
+                <span>Buka ENIGMA-Patcher.exe</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VIEW 3: HOMEPAGE (NETFLIX BILLBOARD + CAROUSEL ROWS)
+         ========================================================= -->
+    <div id="catalogViews">
+      
+      <!-- 1. NETFLIX BILLBOARD HERO -->
+      <section id="heroSection" class="netflix-hero-billboard" onmouseenter="pauseCarousel()" onmouseleave="resumeCarousel()">
+        <div class="hero-bg-image" id="heroBackdrop"></div>
+        <div class="hero-vignette-bottom"></div>
+        <div class="hero-vignette-left"></div>
+
+        <!-- Left / Right Manual Hero Sliders -->
+        <button class="hero-slider-arrow hero-prev" onclick="prevHeroSlide()" aria-label="Slide Sebelumnya">&#10094;</button>
+        <button class="hero-slider-arrow hero-next" onclick="nextHeroSlide()" aria-label="Slide Selanjutnya">&#10095;</button>
+
+        <div class="hero-billboard-content">
+          <div class="hero-brand-badge" id="heroBadge" style="display: none;"></div>
+
+          <h1 class="hero-title" id="heroTitle"></h1>
+
+          <div class="hero-meta-row" id="heroMeta">
+            <span class="meta-rating" id="heroRating" style="display: none;"></span>
+            <span class="meta-year" id="heroYear" style="display: none;"></span>
+            <span class="meta-age" id="heroAge" style="display: none;"></span>
+            <span class="meta-quality" id="heroQuality" style="display: none;"></span>
+            <span class="meta-sub" id="heroSub" style="display: none;"></span>
+            <span class="meta-genres" id="heroGenres"></span>
+          </div>
+
+          <p class="hero-synopsis" id="heroOverview"></p>
+
+          <div class="hero-action-buttons">
+            <button class="btn-netflix-play-hero" id="heroPlayBtn">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22">
+                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+              </svg>
+              <span>Putar</span>
+            </button>
+            <button class="btn-netflix-info-hero" id="heroInfoBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="22" height="22">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="16" x2="12" y2="12"></line>
+                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+              </svg>
+              <span>Selengkapnya</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Pinned Badges: Rating & Carousel Indicators -->
+
+        <!-- Carousel Bar Indicators -->
+        <div class="hero-indicators-container" id="heroDots"></div>
+      </section>
+
+      <!-- 2. NETFLIX ROWS CAROUSELS -->
+      <div class="netflix-rows-stack">
+
+        <!-- Row: Lanjutkan Menonton (Continue Watching with Netflix Red Progress Bars) -->
+        <section id="historySection" class="netflix-row" style="display: none;">
+          <div class="netflix-row-header">
+            <h2 class="netflix-row-title">Lanjutkan Menonton untuk Anda</h2>
+            <button class="btn-clear-history" onclick="clearAllHistory()">Hapus Riwayat</button>
+          </div>
+          <div class="netflix-carousel-wrapper">
+            <button class="carousel-arrow carousel-arrow-left" onclick="scrollRow('historyGrid', -1)" aria-label="Scroll Kiri">&#10094;</button>
+            <div id="historyGrid" class="netflix-row-track"></div>
+            <button class="carousel-arrow carousel-arrow-right" onclick="scrollRow('historyGrid', 1)" aria-label="Scroll Kanan">&#10095;</button>
+          </div>
+        </section>
+
+        <!-- Row: Sedang Tren Sekarang (Trending Now with Filter Tabs) -->
+        <section id="trendingSection" class="netflix-row">
+          <div class="netflix-row-header">
+            <h2 class="netflix-row-title">Sedang Tren Sekarang</h2>
+            <div class="netflix-row-tabs">
+              <button class="row-tab-pill active" onclick="switchTrendingFilter('all', this)">Semua</button>
+              <button class="row-tab-pill" onclick="switchTrendingFilter('movies', this)">Film</button>
+              <button class="row-tab-pill" onclick="switchTrendingFilter('tv', this)">Series</button>
+            </div>
+          </div>
+          <div class="netflix-carousel-wrapper">
+            <button class="carousel-arrow carousel-arrow-left" onclick="scrollRow('trendingGrid', -1)" aria-label="Scroll Kiri">&#10094;</button>
+            <div id="trendingGrid" class="netflix-row-track"></div>
+            <button class="carousel-arrow carousel-arrow-right" onclick="scrollRow('trendingGrid', 1)" aria-label="Scroll Kanan">&#10095;</button>
+          </div>
+        </section>
+
+        <!-- Row: Top 10 Hari Ini di Indonesia (Iconic Netflix Giant Outline Numbers 1-10) -->
+        <section id="top10Section" class="netflix-row">
+          <div class="netflix-row-header">
+            <h2 class="netflix-row-title">Top 10 Hari Ini di Indonesia</h2>
+          </div>
+          <div class="netflix-carousel-wrapper">
+            <button class="carousel-arrow carousel-arrow-left" onclick="scrollRow('top10Grid', -1)" aria-label="Scroll Kiri">&#10094;</button>
+            <div id="top10Grid" class="netflix-row-track netflix-top10-track"></div>
+            <button class="carousel-arrow carousel-arrow-right" onclick="scrollRow('top10Grid', 1)" aria-label="Scroll Kanan">&#10095;</button>
+          </div>
+        </section>
+
+        <!-- Row: Anime Populer & Rilis Baru -->
+        <section id="animeSection" class="netflix-row">
+          <div class="netflix-row-header">
+            <h2 class="netflix-row-title">Anime Pilihan & Rilis Baru</h2>
+            <button class="row-explore-link" onclick="navigateTo('anime')">Jelajahi Semua &rsaquo;</button>
+          </div>
+          <div class="netflix-carousel-wrapper">
+            <button class="carousel-arrow carousel-arrow-left" onclick="scrollRow('animeRowGrid', -1)" aria-label="Scroll Kiri">&#10094;</button>
+            <div id="animeRowGrid" class="netflix-row-track"></div>
+            <button class="carousel-arrow carousel-arrow-right" onclick="scrollRow('animeRowGrid', 1)" aria-label="Scroll Kanan">&#10095;</button>
+          </div>
+        </section>
+
+        <!-- Row: Film Bioskop Blockbuster -->
+        <section id="moviesSection" class="netflix-row">
+          <div class="netflix-row-header">
+            <h2 class="netflix-row-title">Film Bioskop Terpopuler</h2>
+            <button class="row-explore-link" onclick="navigateTo('movies')">Jelajahi Semua &rsaquo;</button>
+          </div>
+          <div class="netflix-carousel-wrapper">
+            <button class="carousel-arrow carousel-arrow-left" onclick="scrollRow('moviesRowGrid', -1)" aria-label="Scroll Kiri">&#10094;</button>
+            <div id="moviesRowGrid" class="netflix-row-track"></div>
+            <button class="carousel-arrow carousel-arrow-right" onclick="scrollRow('moviesRowGrid', 1)" aria-label="Scroll Kanan">&#10095;</button>
+          </div>
+        </section>
+
+        <!-- Row: Drama Korea Hits -->
+        <section id="drakorSection" class="netflix-row">
+          <div class="netflix-row-header">
+            <h2 class="netflix-row-title">Drama Korea & Asia Terhangat</h2>
+            <button class="row-explore-link" onclick="navigateTo('drakor')">Jelajahi Semua &rsaquo;</button>
+          </div>
+          <div class="netflix-carousel-wrapper">
+            <button class="carousel-arrow carousel-arrow-left" onclick="scrollRow('drakorRowGrid', -1)" aria-label="Scroll Kiri">&#10094;</button>
+            <div id="drakorRowGrid" class="netflix-row-track"></div>
+            <button class="carousel-arrow carousel-arrow-right" onclick="scrollRow('drakorRowGrid', 1)" aria-label="Scroll Kanan">&#10095;</button>
+          </div>
+        </section>
+
+        <!-- Row: Series Barat Terpopuler -->
+        <section id="seriesSection" class="netflix-row">
+          <div class="netflix-row-header">
+            <h2 class="netflix-row-title">Series Barat Terpopuler</h2>
+            <button class="row-explore-link" onclick="navigateTo('series')">Jelajahi Semua &rsaquo;</button>
+          </div>
+          <div class="netflix-carousel-wrapper">
+            <button class="carousel-arrow carousel-arrow-left" onclick="scrollRow('seriesRowGrid', -1)" aria-label="Scroll Kiri">&#10094;</button>
+            <div id="seriesRowGrid" class="netflix-row-track"></div>
+            <button class="carousel-arrow carousel-arrow-right" onclick="scrollRow('seriesRowGrid', 1)" aria-label="Scroll Kanan">&#10095;</button>
+          </div>
+        </section>
+
+        <!-- Row: Daftar Saya (My List) -->
+        <section id="favoritesSection" class="netflix-row" style="display: none;">
+          <div class="netflix-row-header">
+            <h2 class="netflix-row-title">Daftar Saya</h2>
+            <button class="row-explore-link" onclick="navigateTo('favorites')">Lihat Semua &rsaquo;</button>
+          </div>
+          <div class="netflix-carousel-wrapper">
+            <button class="carousel-arrow carousel-arrow-left" onclick="scrollRow('favoritesRowGrid', -1)" aria-label="Scroll Kiri">&#10094;</button>
+            <div id="favoritesRowGrid" class="netflix-row-track"></div>
+            <button class="carousel-arrow carousel-arrow-right" onclick="scrollRow('favoritesRowGrid', 1)" aria-label="Scroll Kanan">&#10095;</button>
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+  </main>
+
+  <!-- =========================================================
+       VIEW 4: NETFLIX "MORE INFO" DETAIL MODAL
+       ========================================================= -->
+  <div id="netflixDetailModal" class="netflix-modal-backdrop" style="display: none;" onclick="if(event.target===this) closeDetailModal()">
+    <div class="netflix-modal-card">
+      <button class="netflix-modal-close" onclick="closeDetailModal()" aria-label="Tutup (Esc)">&times;</button>
+      
+      <!-- Modal Hero Header with 16:9 Backdrop -->
+      <div class="modal-hero-banner">
+        <div class="modal-hero-bg" id="modalHeroBg"></div>
+        <div class="modal-hero-vignette"></div>
+        <div class="modal-hero-content">
+          <h2 class="modal-title-heading" id="modalTitle"></h2>
+          
+          <div class="modal-actions-bar">
+            <button class="btn-netflix-play-modal" id="modalPlayBtn" onclick="startModalPlay()">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+              </svg>
+              <span id="modalPlayBtnText">Putar</span>
+            </button>
+
+            <button class="btn-netflix-circle" id="modalFavBtn" onclick="toggleModalFavorite()" title="Tambah ke Daftar Saya">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="18" height="18" id="modalFavIcon">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Body Details -->
+      <div class="modal-body-container">
+        <div class="modal-cols-layout">
+          
+          <!-- Left Column (Overview, Specs) -->
+          <div class="modal-left-col">
+            <div class="modal-specs-strip">
+              <span class="spec-rating" id="modalRating" style="display: none;"></span>
+              <span class="spec-year" id="modalYear" style="display: none;"></span>
+              <span class="spec-age" id="modalAgeBadge" style="display: none;"></span>
+              <span class="spec-duration" id="modalDuration" style="display: none;"></span>
+              <span class="spec-badge-hd" style="display: none;">HD</span>
+              <span class="spec-badge-sub" style="display: none;">Sub Indo</span>
+              <span class="spec-badge-imdb" id="modalImdbBadge" style="display: none;">IMDb</span>
+            </div>
+
+            <p class="modal-tagline-text" id="modalTagline" style="display: none;"></p>
+            <p class="modal-synopsis-text" id="modalOverview"></p>
+          </div>
+
+          <!-- Right Column (Cast, Genres, Tags) -->
+          <div class="modal-right-col">
+            <div class="modal-meta-line" id="modalCastLine" style="display: none;">
+              <span class="meta-label">Pemeran:</span>
+              <span class="meta-value" id="modalCast"></span>
+            </div>
+            <div class="modal-meta-line" id="modalGenresLine" style="display: none;">
+              <span class="meta-label">Genre:</span>
+              <span class="meta-value" id="modalGenres"></span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Episodes Drawer (For TV & Anime) -->
+        <div class="modal-episodes-section" id="modalEpisodesSection" style="display: none;">
+          <div class="modal-episodes-header">
+            <h3 class="modal-section-title">Episode</h3>
+            <div class="modal-season-wrapper" id="modalSeasonWrapper" style="display: none;">
+              <select id="modalSeasonSelect" class="netflix-season-select" onchange="onModalSeasonChange(this.value)"></select>
+            </div>
+          </div>
+          
+          <!-- Live Airing Schedule Notice (LiveChart & AnimeSchedule) -->
+          <div class="modal-schedule-notice" id="modalScheduleNotice" style="display: none;">
+            <span class="schedule-pulse"></span>
+            <span class="schedule-text" id="modalScheduleText">Jadwal: Episode terbaru</span>
+          </div>
+
+          <!-- Quick Episode Batch Pills for Large Catalogs (e.g. 1-25, 26-50...) -->
+          <div id="modalBatchPills" class="modal-batch-pills" style="display: none;"></div>
+
+          <div class="modal-episodes-list" id="modalEpisodesList">
+            <!-- Dynamic Episode Cards (1, 2, 3...) -->
+          </div>
+        </div>
+
+        <!-- Koleksi Serupa (More Like This) -->
+        <div class="modal-similar-section" id="modalSimilarSection" style="display: none;">
+          <h3 class="modal-section-title">Koleksi Serupa</h3>
+          <div class="modal-similar-grid" id="modalSimilarGrid">
+            <!-- Dynamic Similar Cards -->
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       VIEW 5: NETFLIX FULLSCREEN CINEMA PLAYER
+       ========================================================= -->
+  <section id="netflixPlayerView" class="netflix-player-view" style="display: none;">
+    
+    <!-- Top Hover Sensor (Awakens topbar immediately on hovering near the top edge) -->
+    <div class="player-top-sensor" id="playerTopSensor" onmouseenter="wakeControls()" onmousemove="wakeControls()"></div>
+
+    <!-- Top Player Header (Netflix Minimalist Cinema Mode) -->
+    <div class="player-topbar" id="playerTopBar">
+      <button class="btn-player-back" onclick="closePlayer()" title="Kembali (Esc)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="20" height="20">
+          <line x1="19" y1="12" x2="5" y2="12"></line>
+          <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+        <span>Kembali</span>
+      </button>
+
+      <div class="player-title-box">
+        <h2 class="player-title-name" id="playerMediaTitle"></h2>
+        <span class="player-title-episode" id="playerEpIndicator"></span>
+      </div>
+
+      <div class="player-topbar-right">
+        <!-- Episode Quick Navigation (Series / Anime) -->
+        <div class="player-ep-controls" id="playerEpControls">
+          <button class="btn-player-ep-nav" id="btnPrevEp" onclick="prevEpisode()" title="Episode Sebelumnya (P)">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="13" height="13"><polygon points="19 20 9 12 19 4 19 20"></polygon><line x1="5" y1="19" x2="5" y2="5" stroke="currentColor" stroke-width="3"></line></svg>
+          </button>
+          <button class="player-current-ep-pill" id="btnToggleDrawer" onclick="togglePlayerEpisodeDrawer()" title="Daftar Episode">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13" style="margin-right: 4px;"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+            <span id="playerCurrentEpText"></span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="10" height="10"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <button class="btn-player-ep-nav" id="btnNextEp" onclick="nextEpisode()" title="Episode Selanjutnya (N)">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="13" height="13"><polygon points="5 4 15 12 5 20 5 4"></polygon><line x1="19" y1="5" x2="19" y2="19" stroke="currentColor" stroke-width="3"></line></svg>
+          </button>
+        </div>
+
+        <!-- Audio DSP & Language Selector -->
+        <div class="player-menu-box" id="playerAudioMenuBox">
+          <button class="player-topbar-pill" id="playerAudioBtn" onclick="toggleAudioMenu(event)" title="Kualitas Audio DSP &amp; Bahasa">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="14" height="14">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            </svg>
+            <span id="playerActiveAudioName">Cinema DSP</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="10" height="10"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="player-menu-dropdown" id="playerAudioDropdown" style="display: none;">
+            <div class="menu-dropdown-title">KUALITAS AUDIO (DSP)</div>
+            <div id="playerAudioDspContainer"></div>
+            <div id="playerAudioTracksSection" style="display: none;">
+              <div class="menu-dropdown-divider"></div>
+              <div class="menu-dropdown-title">BAHASA AUDIO STREAM</div>
+              <div id="playerAudioListContainer"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- HLS Video Resolution Selector (with real decoded pixel readout) -->
+        <div class="player-menu-box" id="playerResMenuBox" style="display: none;">
+          <button class="player-topbar-pill" id="playerResBtn" onclick="toggleResMenu(event)" title="Kualitas Video">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="14" height="14">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+            <span id="playerActiveResName">Auto HD</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="10" height="10"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="player-menu-dropdown" id="playerResDropdown" style="display: none;">
+            <div class="menu-dropdown-title">RESOLUSI VIDEO</div>
+            <div class="menu-dropdown-sub" id="playerResVerifiedMeta">Menunggu frame video...</div>
+            <div id="playerResListContainer"></div>
+          </div>
+        </div>
+
+        <!-- Quality & Stream Source Pill (Verified Real Streams) -->
+        <div class="player-menu-box" id="playerQualityMenuBox">
+          <button class="player-topbar-pill" id="playerQualityBtn" onclick="toggleQualityMenu(event)" title="Pilih Sumber Tayangan">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="14" height="14">
+              <rect x="2" y="7" width="20" height="15" rx="2" ry="2"></rect>
+              <polyline points="17 2 12 7 7 2"></polyline>
+            </svg>
+            <span id="playerActiveServerName">Auto-Pick</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="10" height="10"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="player-menu-dropdown" id="playerQualityDropdown" style="display: none;">
+            <div class="menu-dropdown-title">SUMBER STREAMING TERVERIFIKASI</div>
+            <div id="playerServerListContainer"></div>
+          </div>
+        </div>
+
+        <!-- Subtitle Quick Menu (Netflix Style) -->
+        <div class="player-menu-box" id="playerSubMenuBox">
+          <button class="player-topbar-pill" id="btnPlayerSubtitles" onclick="toggleSubtitleMenu(event)" title="Pilihan Subtitle">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="14" height="14">
+              <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+              <path d="M7 15h4M15 15h2M7 11h2M13 11h4"></path>
+            </svg>
+            <span id="playerActiveSubName">Sub: Off</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="10" height="10"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="player-menu-dropdown" id="playerSubDropdown" style="display: none;">
+            <div class="menu-dropdown-title">PILIHAN SUBTITLE</div>
+            <div id="playerProviderSubsContainer"></div>
+            <div id="playerSubListContainer">
+              <button type="button" class="menu-dropdown-item" id="subOptIndo" onclick="selectQuickSubtitle('id')">
+                <div class="srv-item-info">
+                  <div class="srv-item-title">Bahasa Indonesia (Otomatis)</div>
+                  <div class="srv-item-meta"><span class="srv-quality-tag" id="subOptIndoMeta">WEB-DL &amp; OpenSub</span></div>
+                </div>
+                <span class="sub-check-indicator"></span>
+              </button>
+              <button type="button" class="menu-dropdown-item" id="subOptIndoAuto" onclick="selectQuickSubtitle('id-translate')">
+                <div class="srv-item-info">
+                  <div class="srv-item-title">Indonesia (Auto-Translate Sync)</div>
+                  <div class="srv-item-meta"><span class="srv-quality-tag">Terjemahan WEB</span></div>
+                </div>
+                <span class="sub-check-indicator"></span>
+              </button>
+              <button type="button" class="menu-dropdown-item" id="subOptEng" onclick="selectQuickSubtitle('en')">
+                <div class="srv-item-info">
+                  <div class="srv-item-title">English (Otomatis)</div>
+                  <div class="srv-item-meta"><span class="srv-quality-tag">WEB-DL &amp; OpenSub</span></div>
+                </div>
+                <span class="sub-check-indicator"></span>
+              </button>
+              <button type="button" class="menu-dropdown-item" id="btnSubTryAlt" style="display: none;" onclick="cycleAlternateSubtitle(event)">
+                <div class="srv-item-info">
+                  <div class="srv-item-title" style="color: #60a5fa;">Sub Kurang Pas? Ganti Sumber</div>
+                  <div class="srv-item-meta"><span class="srv-quality-tag" id="subAltCounterTag" style="background: rgba(96,165,250,0.16); color: #93c5fd;">Coba alternatif lain</span></div>
+                </div>
+              </button>
+              <button type="button" class="menu-dropdown-item" id="subOptOff" onclick="selectQuickSubtitle('off')">
+                <div class="srv-item-info">
+                  <div class="srv-item-title">Matikan Subtitle</div>
+                  <div class="srv-item-meta"><span class="srv-quality-tag">Off</span></div>
+                </div>
+                <span class="sub-check-indicator"></span>
+              </button>
+              <div class="sub-quick-tools" onclick="event.stopPropagation()">
+                <div class="sub-quick-header-row">
+                  <span class="sub-quick-label">Audio Lock</span>
+                  <div class="sub-quick-header-right">
+                    <span class="sub-acoustic-badge" id="subAcousticStatusBadge" data-state="idle">Belum dianalisis</span>
+                    <button type="button" class="sub-mini-btn sub-acoustic-btn" id="btnRunAcousticSync" onclick="runManualAcousticSync(event)" title="Analisis &amp; kunci timestamp subtitle ke gelombang suara asli stream">Sync Audio</button>
+                  </div>
+                </div>
+                <div class="sub-quick-header-row">
+                  <span class="sub-quick-label">Sync Timing</span>
+                  <div class="sub-quick-header-right">
+                    <span class="sub-quick-offset-val" id="quickSubOffsetVal">+0.0s</span>
+                    <button type="button" class="sub-mini-btn" onclick="resetSubOffset()" title="Reset Delay">Reset</button>
+                  </div>
+                </div>
+                <div class="sub-quick-sync-grid">
+                  <button type="button" class="sub-mini-btn" onclick="adjustSubOffset(-2)">-2s</button>
+                  <button type="button" class="sub-mini-btn" onclick="adjustSubOffset(-0.5)">-0.5s</button>
+                  <button type="button" class="sub-mini-btn" onclick="adjustSubOffset(-0.1)">-0.1</button>
+                  <button type="button" class="sub-mini-btn" onclick="adjustSubOffset(0.1)">+0.1</button>
+                  <button type="button" class="sub-mini-btn" onclick="adjustSubOffset(0.5)">+0.5s</button>
+                  <button type="button" class="sub-mini-btn" onclick="adjustSubOffset(2)">+2s</button>
+                </div>
+                <div class="sub-quick-row">
+                  <span class="sub-quick-label">Drift FPS</span>
+                  <div class="sub-quick-btns wrap">
+                    <button type="button" class="sub-mini-btn active" id="quickSubRateNormal" onclick="setSubRate(1)">1.0x</button>
+                    <button type="button" class="sub-mini-btn" id="quickSubRateSlow" onclick="setSubRate(0.959)" title="25fps ke 23.976fps">-4%</button>
+                    <button type="button" class="sub-mini-btn" id="quickSubRateFast" onclick="setSubRate(1.0427)" title="23.976fps ke 25fps">+4%</button>
+                  </div>
+                </div>
+                <div class="sub-quick-row">
+                  <span class="sub-quick-label">Ukuran</span>
+                  <div class="sub-quick-btns">
+                    <button type="button" class="sub-mini-btn" id="quickSubFontSm" onclick="setSubFontSize('sm')">S</button>
+                    <button type="button" class="sub-mini-btn active" id="quickSubFontMd" onclick="setSubFontSize('md')">M</button>
+                    <button type="button" class="sub-mini-btn" id="quickSubFontLg" onclick="setSubFontSize('lg')">L</button>
+                    <button type="button" class="sub-mini-btn" id="quickSubFontXl" onclick="setSubFontSize('xl')">XL</button>
+                  </div>
+                </div>
+              </div>
+              <button type="button" class="menu-dropdown-item" id="btnForceTranslateProv" style="display: none;" onclick="forceTranslateProviderSub()">
+                <div class="srv-item-info">
+                  <div class="srv-item-title" style="color: #fbbf24;">Terjemahkan Subtitle Bawaan Server</div>
+                  <div class="srv-item-meta"><span class="srv-quality-tag" style="background: rgba(251,191,36,0.16); color: #fbbf24;">Auto-Translate</span></div>
+                </div>
+                <span class="sub-check-indicator"></span>
+              </button>
+              <button type="button" class="menu-dropdown-item" onclick="triggerLocalSubUpload()">
+                <div class="srv-item-info">
+                  <div class="srv-item-title" style="color: #4ade80; display: flex; align-items: center; gap: 7px;">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="14" height="14">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                      <polyline points="17 8 12 3 7 8"></polyline>
+                      <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                    Unggah Subtitle (.srt / .vtt / .ass)
+                  </div>
+                  <div class="srv-item-meta"><span class="srv-quality-tag" style="background: rgba(74,222,128,0.15); color: #4ade80;">File PC</span></div>
+                </div>
+              </button>
+              <button type="button" class="menu-dropdown-item" onclick="closeAllPlayerMenus(); openSubtitleModal();">
+                <div class="srv-item-info">
+                  <div class="srv-item-title" style="color: #60a5fa; display: flex; align-items: center; gap: 7px;">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="14" height="14">
+                      <circle cx="11" cy="11" r="8"></circle>
+                      <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    Cari Subtitle Online &amp; Sync...
+                  </div>
+                  <div class="srv-item-meta"><span class="srv-quality-tag" style="background: rgba(96,165,250,0.15); color: #60a5fa;">OpenSubtitles</span></div>
+                </div>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14" style="color: #60a5fa;"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </button>
+            </div>
+          </div>
+          <input type="file" id="localSubFileInput" accept=".srt,.vtt,.ass,.ssa" style="display: none;" onchange="handleLocalSubUpload(event)" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Active Video Canvas (Native HTML5 + HLS.js) -->
+    <div class="player-canvas-container" id="playerScreenBox">
+      <div class="player-loading-overlay" id="playerLoader">
+        <div class="cinema-spinner"></div>
+        <p class="cinema-loader-title" id="playerLoaderTitle">Memuat Tayangan...</p>
+        <p class="cinema-loader-sub" id="playerLoaderSub"></p>
+      </div>
+
+      <div class="player-recovery-overlay" id="playerRecoveryCard" style="display: none;">
+        <div class="recovery-box">
+          <div class="recovery-icon" style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); color: #dddddd;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="36" height="36">
+              <rect x="2" y="7" width="20" height="15" rx="2" ry="2"></rect>
+              <polyline points="17 2 12 7 7 2"></polyline>
+            </svg>
+          </div>
+          <h3 class="recovery-title">Tayangan Gagal Dimuat</h3>
+          <p class="recovery-desc" id="recoveryDesc">Semua sumber streaming untuk judul ini sedang sibuk atau belum tersedia.</p>
+          <div id="recoveryServersList" class="recovery-servers-list"></div>
+          <div class="recovery-actions">
+            <button class="btn-recovery-retry" onclick="retryCurrentServer()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="15" height="15"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
+              <span>Coba Lagi</span>
+            </button>
+            <button class="btn-recovery-back" onclick="closePlayer()">
+              <span>Kembali</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <video id="enigmaVideo" class="enigma-native-video" playsinline preload="auto" crossorigin="anonymous"></video>
+      <canvas id="enigmaUpscaleCanvas" class="enigma-native-video enigma-upscale-canvas" style="display: none;"></canvas>
+
+      <!-- Live Hardware Resolution & Audio DSP Stats Pill (opt-in via Settings) -->
+      <div class="player-stats-hud" id="playerStatsHud" style="display: none;">
+        <span class="player-stats-dot"></span>
+        <span id="playerStatsHudText">Memuat info...</span>
+      </div>
+
+      <!-- Center Feedback Ripple (Play/Pause/Seek HUD flash) -->
+      <div class="player-center-flash" id="playerCenterFlash"></div>
+
+      <!-- Floating Netflix Skip Intro / Outro Button -->
+      <button type="button" class="btn-skip-intro" id="btnSkipIntro" style="display: none;" onclick="executeSkipSegment()">
+        <span>Lewati Intro</span>
+        <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14"><polygon points="5 4 15 12 5 20 5 4"></polygon><line x1="19" y1="5" x2="19" y2="19" stroke="currentColor" stroke-width="2.5"></line></svg>
+      </button>
+
+      <!-- Up Next Auto-Play Countdown Card (Netflix Style) -->
+      <div class="player-nextup-card" id="playerNextUpCard" style="display: none;">
+        <div class="nextup-label" id="nextUpLabel">Episode Selanjutnya dalam <span id="nextUpCountdown">5</span>s</div>
+        <div class="nextup-title" id="nextUpTitle">Episode 2</div>
+        <div class="nextup-actions">
+          <button type="button" class="btn-nextup-play" onclick="playNextUpNow()">Putar Sekarang</button>
+          <button type="button" class="btn-nextup-cancel" onclick="cancelNextUp()">Batal</button>
+        </div>
+      </div>
+
+      <!-- Cinema Subtitle Text Overlay (60fps Synchronized to video.currentTime) -->
+      <div class="player-subtitle-overlay" id="playerSubtitleOverlay" style="display: none;">
+        <div class="subtitle-text-box" id="subtitleTextBox"></div>
+      </div>
+
+      <!-- Netflix Bottom HUD Control Bar -->
+      <div class="player-bottombar" id="playerBottomBar">
+        <div class="player-progress-wrap" id="playerProgressWrap">
+          <div class="player-hover-time" id="playerHoverTime" style="display: none;">0:00</div>
+          <div class="player-progress-track" id="playerProgressTrack">
+            <div class="player-buffer-fill" id="playerBufferFill"></div>
+            <div class="player-progress-fill" id="playerProgressFill">
+              <div class="player-progress-thumb"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="player-controls-row">
+          <div class="player-controls-left">
+            <button type="button" class="ctrl-btn" id="btnCtrlPlay" onclick="togglePlayPause()" title="Play / Pause (Spasi)">
+              <svg id="iconPlay" viewBox="0 0 24 24" fill="currentColor" width="22" height="22" style="display: none;"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+              <svg id="iconPause" viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
+            </button>
+            <button type="button" class="ctrl-btn" onclick="seekRelative(-10)" title="Mundur 10 Detik (Panah Kiri)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+              <span class="ctrl-skip-num">10</span>
+            </button>
+            <button type="button" class="ctrl-btn" onclick="seekRelative(10)" title="Maju 10 Detik (Panah Kanan)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
+              <span class="ctrl-skip-num">10</span>
+            </button>
+            <div class="ctrl-volume-wrap">
+              <button type="button" class="ctrl-btn" id="btnCtrlMute" onclick="toggleMutePlayer()" title="Mute / Unmute (M)">
+                <svg id="iconVolOn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" width="20" height="20"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+                <svg id="iconVolOff" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" width="20" height="20" style="display: none;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>
+              </button>
+              <input type="range" id="playerVolumeSlider" class="ctrl-vol-slider" min="0" max="1" step="0.02" value="1" oninput="setPlayerVolume(this.value)" />
+            </div>
+            <div class="ctrl-time-display" id="playerTimeDisplay">0:00 / 0:00</div>
+          </div>
+
+          <div class="player-controls-right">
+            <div class="player-menu-box player-menu-up" id="playerUpscaleMenuBox">
+              <button type="button" class="ctrl-pill-btn" id="btnPlayerUpscale" onclick="toggleUpscaleMenu(event)" title="AI/GPU Video Upscaler (Nuvio Anime4K &amp; CAS) - Shortcut: U">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="13" height="13" style="margin-right: 4px;">
+                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                </svg>
+                <span id="labelPlayerUpscale">Upscale: OFF</span>
+              </button>
+              <div class="player-menu-dropdown" id="playerUpscaleDropdown" style="display: none;">
+                <div class="menu-dropdown-title">GPU VIDEO UPSCALER (WEBGL SHADERS)</div>
+                <div class="menu-dropdown-sub" style="padding: 0 14px 8px; font-size: 0.72rem; color: #9ca3af; border-bottom: 1px solid rgba(255, 255, 255, 0.08); margin-bottom: 6px;">
+                  Anime4K untuk Anime &amp; Kartun • AMD CAS untuk Film/Drakor
+                </div>
+                <div id="playerUpscaleListContainer" class="menu-dropdown-list"></div>
+              </div>
+            </div>
+            <button type="button" class="ctrl-pill-btn" id="btnPlayerAspect" onclick="cyclePlayerAspectMode()" title="Mode Rasio Layar (Asli / Zoom / Isi) - Shortcut: A">Asli</button>
+            <button type="button" class="ctrl-pill-btn" id="btnPlayerPip" onclick="togglePictureInPicture()" title="Picture-in-Picture (Mini Player)">PiP</button>
+            <button type="button" class="ctrl-pill-btn" id="btnPlaybackSpeed" onclick="cyclePlaybackSpeed()" title="Kecepatan Putar">1x</button>
+            <button type="button" class="ctrl-pill-btn" id="btnBottomNextEp" style="display: none;" onclick="nextEpisode()" title="Episode Selanjutnya (N)">
+              <span>Ep Berikutnya</span>
+              <svg viewBox="0 0 24 24" fill="currentColor" width="12" height="12"><polygon points="5 4 15 12 5 20 5 4"></polygon><line x1="19" y1="5" x2="19" y2="19" stroke="currentColor" stroke-width="2.5"></line></svg>
+            </button>
+            <!-- Fullscreen Button (Bottom Right) -->
+            <button type="button" class="ctrl-btn btn-player-fullscreen" id="btnPlayerFullscreen" onclick="toggleFullscreenPlayer()" title="Layar Penuh (F / F11)" aria-label="Layar Penuh">
+              <svg id="iconFsEnter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="18" height="18">
+                <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>
+              </svg>
+              <svg id="iconFsExit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="18" height="18" style="display: none;">
+                <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick In-Player Episode Drawer Overlay -->
+    <div class="player-episode-drawer" id="playerEpisodeDrawer" style="display: none;">
+      <div class="drawer-header-row">
+        <h3>Pilih Episode</h3>
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <select id="drawerSeasonSelect" class="drawer-season-select" style="display: none;"></select>
+          <button class="btn-close-drawer" onclick="togglePlayerEpisodeDrawer()">&times;</button>
+        </div>
+      </div>
+      <div class="drawer-episodes-track" id="drawerEpisodesTrack"></div>
+    </div>
+
+  </section>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="netflix-toast"></div>
+
+  <!-- Subtitle Search & Sync Modal -->
+  <div class="subtitle-modal-backdrop" id="subtitleSearchModal" style="display: none;" onclick="handleSubtitleModalBackdrop(event)">
+    <div class="subtitle-modal-dialog">
+      <div class="subtitle-modal-header">
+        <div class="sub-header-left">
+          <div class="sub-header-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+              <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+              <path d="M7 15h4M15 15h2M7 11h2M13 11h4"></path>
+            </svg>
+          </div>
+          <div>
+            <h3 class="sub-modal-title">Cari & Pasang Subtitle</h3>
+            <p class="sub-modal-sub" id="subModalMediaInfo">Memuat info tayangan...</p>
+          </div>
+        </div>
+        <button class="btn-sub-modal-close" onclick="closeSubtitleModal()" title="Tutup">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="18" height="18"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+
+      <div class="subtitle-modal-body">
+        <!-- Search Bar & File Upload -->
+        <div class="sub-search-row">
+          <div class="sub-search-input-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input type="text" id="subSearchInput" placeholder="Ketik kata kunci atau judul untuk cari subtitle..." onkeydown="if(event.key==='Enter') executeSubtitleSearch()" />
+          </div>
+          <button class="btn-sub-search-submit" onclick="executeSubtitleSearch()">Cari</button>
+          <button class="btn-sub-upload" onclick="triggerLocalSubUpload()" title="Unggah file .srt / .vtt dari komputer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="14" height="14">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="17 8 12 3 7 8"></polyline>
+              <line x1="12" y1="3" x2="12" y2="15"></line>
+            </svg>
+            Unggah Subtitle
+          </button>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div class="sub-filter-row">
+          <button class="sub-filter-tab active" id="subTabAll" onclick="filterSubtitleLang('')">Semua Subtitle</button>
+          <button class="sub-filter-tab" id="subTabId" onclick="filterSubtitleLang('id')">Bahasa Indonesia</button>
+          <button class="sub-filter-tab" id="subTabEn" onclick="filterSubtitleLang('en')">English</button>
+        </div>
+
+        <!-- Controls: Delay Sync & Size -->
+        <div class="sub-sync-bar">
+          <div class="sub-sync-group">
+            <span class="sub-sync-label">Sinkronisasi:</span>
+            <button class="btn-sync-step" onclick="adjustSubOffset(-2)" title="Mundurkan 2 detik">-2s</button>
+            <button class="btn-sync-step" onclick="adjustSubOffset(-0.5)" title="Mundurkan 0.5 detik">-0.5s</button>
+            <button class="btn-sync-step" onclick="adjustSubOffset(-0.1)" title="Mundurkan 0.1 detik">-0.1s</button>
+            <span class="sub-sync-val" id="subOffsetVal">0.0s</span>
+            <button class="btn-sync-step" onclick="adjustSubOffset(0.1)" title="Majukan 0.1 detik">+0.1s</button>
+            <button class="btn-sync-step" onclick="adjustSubOffset(0.5)" title="Majukan 0.5 detik">+0.5s</button>
+            <button class="btn-sync-step" onclick="adjustSubOffset(2)" title="Majukan 2 detik">+2s</button>
+            <button class="btn-sync-reset" onclick="resetSubOffset()">Reset</button>
+          </div>
+          <div class="sub-sync-group">
+            <span class="sub-sync-label">Ukuran:</span>
+            <button class="btn-sync-step" id="btnSubFontSm" onclick="setSubFontSize('sm')">S</button>
+            <button class="btn-sync-step active" id="btnSubFontMd" onclick="setSubFontSize('md')">M</button>
+            <button class="btn-sync-step" id="btnSubFontLg" onclick="setSubFontSize('lg')">L</button>
+            <button class="btn-sync-step" id="btnSubFontXl" onclick="setSubFontSize('xl')">XL</button>
+          </div>
+          <div class="sub-sync-group">
+            <button class="btn-sub-clear" id="btnSubToggle" onclick="toggleSubtitleDisplay()">Matikan Subtitle</button>
+          </div>
+        </div>
+
+        <!-- Subtitles List -->
+        <div class="sub-results-container" id="subResultsContainer">
+          <div class="sub-loading-state">
+            <div class="cinema-spinner" style="width: 26px; height: 26px;"></div>
+            <p>Mencari subtitle terverifikasi...</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Netflix Footer -->
+  <footer class="netflix-footer">
+    <div class="netflix-footer-container">
+      <div class="footer-brand-line">
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <img src="logo.png" alt="ENIGMA" style="width: 22px; height: 22px; object-fit: contain;">
+          <span class="footer-logo">ENIGMA</span>
+        </div>
+        <p>Pengalaman streaming film, anime, dan drama Asia dengan kualitas sinema.</p>
+      </div>
+      <p class="footer-copy">&copy; ENIGMA Cinema Desktop</p>
+    </div>
+  </footer>
+
+  <script src="vendor/hls.min.js"></script>
+  <script src="app.js"></script>
+  <script src="upscaler.js"></script>
+  <script src="player.js"></script>
+</body>
+</html>

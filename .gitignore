@@ -1,0 +1,46 @@
+# Dependencies & Build Artifacts
+node_modules/
+dist/
+installers/
+release final/
+scratch/
+torrents/
+downloads/
+
+# Local Executables & Binaries
+*.exe
+*.apk
+*.aab
+*.msi
+*.log
+*.tmp
+
+# Signing Keys & Credentials
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+.env
+.env.*
+!.env.example
+
+# Android Build & Local IDE State
+android/.gradle/
+android/.kotlin/
+android/build/
+android/app/build/
+android/app/torrents/
+android/local.properties
+.idea/
+*.iml
+
+# Website Local Source, Env & Deploy State
+website/
+
+# Legacy / Personal Notes
+TUTORIAL_UNTUK_TEMAN.txt
+*.bak
+.DS_Store
+Thumbs.db

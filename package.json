@@ -1,0 +1,71 @@
+{
+  "name": "enigma",
+  "productName": "ENIGMA",
+  "appId": "com.enigma.cinema",
+  "version": "1.0.19",
+  "description": "ENIGMA Cinema Desktop",
+  "main": "main.js",
+  "scripts": {
+    "start": "node server.js",
+    "app": "electron .",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder --win"
+  },
+  "build": {
+    "appId": "com.enigma.cinema",
+    "productName": "ENIGMA",
+    "npmRebuild": false,
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "portable": {
+      "artifactName": "EnigmaDesk.${ext}"
+    },
+    "nsis": {
+      "artifactName": "EnigmaDesk-Setup.${ext}",
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "ENIGMA",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerHeaderIcon": "build/icon.ico"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "server.js",
+      "lib/**/*",
+      "public/**/*"
+    ],
+    "asar": true
+  },
+  "devDependencies": {
+    "electron": "^45.2.3",
+    "electron-builder": "^26.18.0"
+  },
+  "dependencies": {
+    "cheerio": "^1.2.0",
+    "crypto-js": "^4.2.0",
+    "hls.js": "^1.7.4",
+    "webtorrent": "^3.0.21"
+  }
+}

@@ -37,19 +37,19 @@
   <rect x="76" y="162" width="102" height="22" rx="11" fill="rgba(229,9,20,0.22)"/>
   <text x="127" y="177" text-anchor="middle" fill="#fca5a5" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="700">DESKTOP v1.0.19</text>
   <text x="76" y="206" fill="#ffffff" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16" font-weight="700">Electron 45 (Win x64)</text>
-  <text x="76" y="228" fill="#cbd5e1" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5">• Native UI (`public/index.html`, `app.js`)</text>
-  <text x="76" y="248" fill="#cbd5e1" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5">• HLS.js + WebAudio Cinema DSP (`player.js`)</text>
-  <text x="76" y="268" fill="#cbd5e1" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5">• WebGL2 Anime4K (`upscaler.js`)</text>
-  <text x="76" y="288" fill="#94a3b8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5">Ad/Popunder Shield (`main.js` + `preload.js`)</text>
+  <text x="76" y="228" fill="#cbd5e1" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5">• Native UI (public/index.html, app.js)</text>
+  <text x="76" y="248" fill="#cbd5e1" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5">• HLS.js + WebAudio Cinema DSP (player.js)</text>
+  <text x="76" y="268" fill="#cbd5e1" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5">• WebGL2 Anime4K (upscaler.js)</text>
+  <text x="76" y="288" fill="#94a3b8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5">Ad/Popunder Shield (main.js + preload.js)</text>
 
   <!-- Android Box -->
   <rect x="60" y="320" width="278" height="160" rx="12" fill="#181822" stroke="rgba(56,189,248,0.45)" stroke-width="1.4"/>
   <rect x="76" y="336" width="102" height="22" rx="11" fill="rgba(56,189,248,0.18)"/>
   <text x="127" y="351" text-anchor="middle" fill="#bae6fd" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="700">ANDROID v1.0.17</text>
   <text x="76" y="380" fill="#ffffff" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16" font-weight="700">Kotlin + Jetpack Compose</text>
-  <text x="76" y="402" fill="#cbd5e1" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5">• Media3 ExoPlayer (`EnigmaPlayerController`)</text>
+  <text x="76" y="402" fill="#cbd5e1" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5">• Media3 ExoPlayer (EnigmaPlayerController)</text>
   <text x="76" y="422" fill="#cbd5e1" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5">• Cinema AudioProcessor DSP + Live Ring</text>
-  <text x="76" y="442" fill="#cbd5e1" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5">• OkHttp + DoH Local Proxy (`127.0.0.1`)</text>
+  <text x="76" y="442" fill="#cbd5e1" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5">• OkHttp + DoH Local Proxy (127.0.0.1)</text>
   <text x="76" y="462" fill="#94a3b8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5">Universal APK (arm64-v8a / x86_64)</text>
 
   <!-- COLUMN 2: CORE ENGINES -->
@@ -59,22 +59,22 @@
   <!-- Stream Aggregator and Proxy -->
   <rect x="434" y="146" width="340" height="106" rx="12" fill="#181822" stroke="rgba(245,158,11,0.45)" stroke-width="1.2"/>
   <text x="452" y="172" fill="#fbbf24" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14.5" font-weight="700">1. Multi-Server Stream Aggregator</text>
-  <text x="452" y="194" fill="#cbd5e1" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5">• `lib/providers.js` / `StreamAggregator.kt`</text>
+  <text x="452" y="194" fill="#cbd5e1" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5">• lib/providers.js / StreamAggregator.kt</text>
   <text x="452" y="214" fill="#cbd5e1" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5">• Concurrent health probing + quality ranking</text>
   <text x="452" y="234" fill="#94a3b8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12">• Automatic server &amp; resolution failover</text>
 
   <!-- DoH Proxy and WebTorrent -->
   <rect x="434" y="266" width="340" height="106" rx="12" fill="#181822" stroke="rgba(255,255,255,0.22)" stroke-width="1.2"/>
   <text x="452" y="292" fill="#f8fafc" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14.5" font-weight="700">2. DoH Proxy &amp; WebTorrent Engine</text>
-  <text x="452" y="314" fill="#cbd5e1" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5">• `lib/doh.js` (Cloudflare/Google DoH, TLS/Referer rewrite)</text>
-  <text x="452" y="334" fill="#cbd5e1" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5">• `lib/torrent.js` / `TorrentStreamEngine.kt` (HTTP Range)</text>
+  <text x="452" y="314" fill="#cbd5e1" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5">• lib/doh.js (Cloudflare/Google DoH, TLS/Referer rewrite)</text>
+  <text x="452" y="334" fill="#cbd5e1" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5">• lib/torrent.js / TorrentStreamEngine.kt (HTTP Range)</text>
   <text x="452" y="354" fill="#94a3b8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12">• First-segment warming + buffered HLS caching</text>
 
   <!-- Subtitle and Acoustic Sync -->
   <rect x="434" y="386" width="340" height="94" rx="12" fill="#181822" stroke="rgba(16,185,129,0.50)" stroke-width="1.2"/>
   <text x="452" y="412" fill="#6ee7b7" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14.5" font-weight="700">3. Subtitle &amp; Acoustic Sync Engine</text>
   <text x="452" y="434" fill="#cbd5e1" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5">• SRT / VTT / ASS / AES TXT1 + ID/Malay Guard</text>
-  <text x="452" y="454" fill="#cbd5e1" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5">• Speech envelope cross-correlation (`AcousticSyncEngine`)</text>
+  <text x="452" y="454" fill="#cbd5e1" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5">• Speech envelope cross-correlation (AcousticSyncEngine)</text>
   <text x="452" y="472" fill="#94a3b8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5">Native server sub lock + offset/FPS baking</text>
 
   <!-- COLUMN 3: UPSTREAM SOURCES -->

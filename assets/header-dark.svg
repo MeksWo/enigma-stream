@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 236" width="1200" height="236" role="img" aria-label="ENIGMA Stream">
+  <defs>
+    <linearGradient id="hbg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#051021"/>
+      <stop offset="52%" stop-color="#0B2547"/>
+      <stop offset="100%" stop-color="#164B85"/>
+    </linearGradient>
+    <linearGradient id="hw1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#14447A" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#54A3E8" stop-opacity="0.34"/>
+    </linearGradient>
+    <linearGradient id="hw2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B264B" stop-opacity="0.78"/>
+      <stop offset="100%" stop-color="#1E62AB" stop-opacity="0.78"/>
+    </linearGradient>
+    <clipPath id="hclip"><rect width="1200" height="236" rx="16"/></clipPath>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    </style>
+  </defs>
+  <g clip-path="url(#hclip)">
+    <rect width="1200" height="236" fill="url(#hbg)"/>
+    <path d="M 0 198 C 280 182, 540 212, 840 180 C 990 164, 1105 170, 1200 178 L 1200 236 L 0 236 Z" fill="url(#hw1)"/>
+    <path d="M 0 214 C 310 202, 600 226, 900 196 C 1030 184, 1125 190, 1200 196 L 1200 236 L 0 236 Z" fill="url(#hw2)"/>
+    <path d="M 0 214 C 310 202, 600 226, 900 196 C 1030 184, 1125 190, 1200 196" fill="none" stroke="rgba(255,255,255,0.42)" stroke-width="1.2"/>
+        <g transform="translate(1018, 108)" fill="none">
+      <circle r="76" stroke="#CBE8FE" stroke-opacity="0.16" stroke-width="1.2" stroke-dasharray="5 6"/>
+      <circle r="52" stroke="#CBE8FE" stroke-opacity="0.34" stroke-width="1.4"/>
+      <circle r="30" fill="rgba(184,222,250,0.10)" stroke="#CBE8FE" stroke-opacity="0.58" stroke-width="1.4"/>
+      <polygon points="-8,-12 14,0 -8,12" fill="#F8FBFF" fill-opacity="0.92"/>
+      <!-- Acoustic sync bars left & right -->
+      <g fill="#CBE8FE" fill-opacity="0.55">
+        <rect x="-126" y="-8" width="3.5" height="16" rx="1.75"/>
+        <rect x="-116" y="-20" width="3.5" height="40" rx="1.75"/>
+        <rect x="-106" y="-12" width="3.5" height="24" rx="1.75"/>
+        <rect x="-96" y="-26" width="3.5" height="52" rx="1.75"/>
+        <rect x="92" y="-22" width="3.5" height="44" rx="1.75"/>
+        <rect x="102" y="-10" width="3.5" height="20" rx="1.75"/>
+        <rect x="112" y="-18" width="3.5" height="36" rx="1.75"/>
+        <rect x="122" y="-7" width="3.5" height="14" rx="1.75"/>
+      </g>
+    </g>
+    <text x="60" y="58" class="mono" font-size="11.5" font-weight="600" letter-spacing="0.14em" fill="#86C2F4">DESKTOP &amp; ANDROID MEDIA PLAYER</text>
+    <text x="58" y="108" class="sans" font-size="44" font-weight="700" letter-spacing="-0.025em" fill="#F8FBFF">ENIGMA Stream</text>
+    <text x="60" y="142" class="sans" font-size="15.5" fill="#B8D8F4">Windows Electron (WebGL2 Anime4K) · Android Kotlin (Compose + Media3)</text>
+        <g transform="translate(60, 166)">
+      <rect width="142" height="27" rx="13.5" fill="rgba(184,222,250,0.10)" stroke="rgba(184,222,250,0.28)" stroke-width="1"/>
+      <text x="71" y="17.5" text-anchor="middle" class="mono" font-size="11.2" fill="#DCEEFF">Desktop v1.0.19</text>
+    </g>    <g transform="translate(212, 166)">
+      <rect width="142" height="27" rx="13.5" fill="rgba(184,222,250,0.10)" stroke="rgba(184,222,250,0.28)" stroke-width="1"/>
+      <text x="71" y="17.5" text-anchor="middle" class="mono" font-size="11.2" fill="#DCEEFF">Android v1.0.17</text>
+    </g>    <g transform="translate(364, 166)">
+      <rect width="150" height="27" rx="13.5" fill="rgba(184,222,250,0.10)" stroke="rgba(184,222,250,0.28)" stroke-width="1"/>
+      <text x="75" y="17.5" text-anchor="middle" class="mono" font-size="11.2" fill="#DCEEFF">HLS + WebTorrent</text>
+    </g>    <g transform="translate(524, 166)">
+      <rect width="157" height="27" rx="13.5" fill="rgba(184,222,250,0.10)" stroke="rgba(184,222,250,0.28)" stroke-width="1"/>
+      <text x="78.5" y="17.5" text-anchor="middle" class="mono" font-size="11.2" fill="#DCEEFF">Acoustic Sub Sync</text>
+    </g>
+  </g>
+  <rect x="0.75" y="0.75" width="1198.5" height="234.5" rx="15.25" fill="none" stroke="rgba(184,222,250,0.17)" stroke-width="1.2"/>
+</svg>
